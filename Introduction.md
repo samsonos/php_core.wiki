@@ -114,7 +114,7 @@ If we want to render catalog list which consists of items we would probably crea
 ```<div><h2><?php echo $item?></h2></div>```
 
 To render this smaller parts of particular page we need to use special module function ```m()->output()``` which actually performs view rendering. Let's create default GET controller ```/app/controller/catalog.php```
-```
+```php
 function catalog()
 {   
    $html = '';
@@ -128,7 +128,7 @@ function catalog()
 
 ##Asynchronous reponse
 If we want to generate ajax response then we should avoid rendering default template by using special core function ```s()->async(true)```. And after this call all response output must be generate by developer because SamsonPHP wont output anything. Lets create asynchonous response based on catalog example, create controller action ```/catalog/asyncresponse```
-```
+```php
 function catalog_asyncresponse()
 {
     s()->async(true);
@@ -148,7 +148,7 @@ Building convenient web application is connected with fully asynchronous user in
 This controller must have ```_async_``` prefix for example ```function catalog_async_list($param,...)```, each async controller by ideal must implement one UI action, in our example it is rendering list of catalog items, without rendering whole catalog page, only items list. The main idea of async cotroller is that it must return asynchronous response associative array which must have one required key definde ```status```, there are two possible values ```array('status' => '1')``` or ```array('status' => '0')```.
  > In asynchronous controllers we dont need to call ```s()->async(true)```, this is processed automatically
 
-```
+```php
 function catalog_async_list()
 {
     $result = array('status' => '1', 'html_list' => '');
