@@ -6,7 +6,7 @@ SamsonPHP uses convention-over-configuration(COC) principle. Application bootstr
  * ```/controller``` Folder for storing local modules controllers files
  * ```/model``` Folder for storing local modules model files
  * ```/view``` Folder for storing local modules views files
-  * ```index.php``` Default application template
+  * ```/view/index.php``` Default application template
 * ```/css``` Folder for CSS/LESS files
 * ```/js``` Folder fo Javascript files
 * ```/img``` Folder for images
