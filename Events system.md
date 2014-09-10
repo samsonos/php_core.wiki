@@ -31,4 +31,4 @@ Method declaration:
 * ```$key``` - Unique event identifier, who fires this event must specify it in the documentation.
 * ```$params``` - Collection of additional data that will be passed to callback, this collection differs from the subscribe parameters collection as it is being send from event firing side
 
-> !Important! When the actual event is trigered, when particular event callback is called, system merges event fired params as main parameters, with subscribe parameters. This is done in this way because there can be any amount of subscribers with different cout of parameters but the event firing parameters will never change.
+> !Important! When the actual event is trigered, system merges event fired params with subscribe parameters, event fired parameters is first to be passed to callback function. This is done in this way because there can be any amount of subscribers with different count of parameters, but the event firing parameters will never change.
