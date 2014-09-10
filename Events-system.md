@@ -5,7 +5,14 @@ We have created one simple static class to provide all this awesome features in 
 * ```fire($id, $params, $signal = false)```
 * ```subscribe($id, $params)```
 
-## Event - Subscribe() 
+## Event identifier
+This is the main parameter which connects event subscribers and executors, identifier must match followings standard rules:
+* must be in lowercase - as all identifiers is resolved only in lowercase
+* must consist of two parts: ```[module_name].[event_name]```
+* event name, if it is long, must be separated with underscore('_')
+All firing module, class events must specified in its documentation ```Events``` section
+
+## Event - Subscribe
 This method is used to register listener for a specific event identifier, there is no actual validation or checking if this identifier will ever be fired somewhere, we actually do not know, but we hope, and our hopes
 would be fulfilled, as we can read module documentation and subscribe only for existing events. This is done
 so because we cannot guarantee what events will actually fire because code can be loaded in different order(thanks to autoloading) and sucbcribe() can be called much earlier then event declaration possibly be, so we have decided and putted this responsibility on developers shoulders and only they must think of what event they subscribe on.
@@ -16,5 +23,12 @@ Method declaration:
 * ```$handler``` - Callback, can be simple string ```callme``` if this is just a function or ```array($obj, '[method_name]')``` or ```array('[classs_name]', '[method_name]')''' for static methods.
 * ```$params``` - Collection of additional data that is needed when the event handler will be excuted, this array will be passed ass callback arguments.
 
-## Event - Fire() 
-This method is used to tell all other listeners(modules, classes)
+## Event - Fire
+This method is used to tell all other listeners(modules, classes) who has subscribed to current event identifier that its happed right here and right now. When this method is triggered its meant that this is exact place and time when all subscribers must handle current event.
+
+Method declaration:
+```fire($key,$params = array(), $signal = false)``` 
+* ```$key``` - Unique event identifier, who fires this event must specify it in the documentation.
+* ```$params``` - Collection of additional data that will be passed to callback, this collection differs from the subscribe parameters collection as it is being send from event firing side
+
+> !Important! When the actual event is trigered, when particular event callback is called, system merges event fired params as main parameters, with subscribe parameters. This is done in this way because there can be any amount of subscribers with different cout of parameters but the event firing parameters will never change.
