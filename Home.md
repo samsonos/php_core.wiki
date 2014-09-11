@@ -9,4 +9,4 @@ This pages will guide you how to create perfect web-application using SamsonPHP:
 * [Project structure](https://github.com/samsonos/php_core/wiki/Project)
 * [Creating controller](https://github.com/samsonos/php_core/wiki/Controllers)
 * [Working with views](https://github.com/samsonos/php_core/wiki/Views)
-* [Events](https://github.com/samsonos/php_core/wiki/Events)
+* [Events](https://github.com/samsonos/php_core/wiki/Events-system)
