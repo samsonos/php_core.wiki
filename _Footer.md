@@ -1,0 +1,1 @@
+Developed by [SamsonOS](http://samsonos.com). Feel free to [contact us](mailto:info@samsonos.com) at any time
