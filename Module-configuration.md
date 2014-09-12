@@ -8,7 +8,28 @@ All configuration classes must end with reserved keyword ```Config```, files wit
 We follow COC([Convention over configuration](http://en.wikipedia.org/wiki/Convention_over_configuration)) principle, so class name(and file name also), should follow next structure:
 ```[module_identifier][development_stage] Config```
 
-### Develompent stages
+##How it works?
+The logic of configuration is very simple, configuration system gathers all the public fields from configuration class and store them at static collection grouping them by web-application development stage. At the Core.started stage all loaded modules are being configured, system iterates throught all gather fields for module at current development stage and sets only mathing module public fields. 
+
+> To make module field configurable you must make it public and specify it as public field in configuration class
+
+For example we have module TestModule:
+```
+class TestModule extends \samson\core\ExternalModule
+{ 
+   public $id = 'testmodule';
+   public $myConfigurableField = 'test';
+}
+
+class TestModuleConfig extends \samson\core\Config
+{
+   public $myConfigurableField = 'NEWVALUE';
+}
+```
+
+In the example above we have declared TestModule with configurable parameter ```$myConfigurableField``` with default value ```test```, and declared ALL web-application stages configuration and have setted this field to ```NEWVALUE```
+
+###Develompent stages
 We have next available development stages that covers 99% of use cases in web-applications:
 * ```CONFIG_ALL``` - Generic configuration for all web-application development stages
 * ```CONFIG_DEV``` - Development web-application stage, usually your local environment
@@ -23,11 +44,11 @@ Usually it enought to have only two configurations for modules:
 * ```ActiveRecordConfig ``` - For local/testing environment
 * ```ActiveRecordProdConfig ``` - For production server
 
-### Direct configuration development stage specifing
+###Direct configuration development stage specifing
 For direct specifing for which web-application development stage is this module configuration you can also
 use special field ```__type```
 
-##Direct configuration of configuration class
+###Direct configuration of configuration class
 For backward compatibility and some special cases we have provided special fields to configure your configuration class:
 * ```__module``` - Module idenfier, this module will be configured from this class
 
