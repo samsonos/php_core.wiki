@@ -19,12 +19,13 @@ For example if we have SamsonPHP ActiveRecord module, the ALL configuration clas
 ```ActiveRecordConfig ```, if no other configuration for this module would be available, this one will
 be used in all web-application development stages.
 
-> For direct specifing for which web-application development stage is this module configuration you can also
-use special field ```__type```
-
 Usually it enought to have only two configurations for modules:
 * ```ActiveRecordConfig ``` - For local/testing environment
 * ```ActiveRecordProdConfig ``` - For production server
+
+### Direct configuration development stage specifing
+For direct specifing for which web-application development stage is this module configuration you can also
+use special field ```__type```
 
 ##Direct configuration of configuration class
 For backward compatibility and some special cases we have provided special fields to configure your configuration class:
