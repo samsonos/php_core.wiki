@@ -14,7 +14,7 @@ The logic of configuration is very simple, configuration system gathers all the 
 > To make module field configurable you must make it public and specify it as public field in configuration class
 
 For example we have module TestModule:
-```
+```php
 class TestModule extends \samson\core\ExternalModule
 { 
    public $id = 'testmodule';
