@@ -6,7 +6,7 @@ SamsonPHP configuration system is based on regular php classes, the only limitat
 All configuration classes must end with reserved keyword ```Config```, files without it would not be treated and readed by configuration system.
 
 We follow COC([Convention over configuration](http://en.wikipedia.org/wiki/Convention_over_configuration)) principle, so class name(and file name also), should follow next structure:
-```[module_identifier][development_stage]Config```
+```[module_identifier][development_stage] Config```
 
 ### Develompent stages
 We have next available development stages that covers 99% of use cases in web-applications:
