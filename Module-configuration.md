@@ -16,4 +16,4 @@ We have next available development stages that covers 99% of use cases in web-ap
 * ```CONFIG_PROD``` - Production configuration, this version will be used on production server
 
 For example if we have SamsonPHP ActiveRecord module, the ALL configuration class must be:
-```ActiveRecordConfig```
+```ActiveRecordConfig s```
