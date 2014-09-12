@@ -62,5 +62,16 @@ In example above we have declared TestModule configration for ```PRODUCTION``` w
 For backward compatibility and some special cases we have provided special fields to configure your configuration class:
 * ```__module``` - Module idenfier, this module will be configured from this class
 
+```php
+class MyModuleConfig extends \samson\core\Config
+{
+   public $__type = CONFIG_PROD;
+   public $__module = 'TestModule';
+   public $myConfigurableField = 'PRODVALUE';
+}
+```
+
+In example above we have declared MyModuleConfig configration for module with identifier ```TestModule``` for ```PRODUCTION``` web-application development stage with configurable field ```$myConfigurableField```
+
 ##Loading external modules via configuration
 In some use-cases, when you use external web-application, but want to add additional functionallity to it, you do not have access to web-application init script, for example creating additional modules to [SamsonCMS](http://samsoncms.com), you can load your modules using their configuration. To do this you must specify additional special parameter ```__path```, and it will be used by [SamsonPHP core](https://github.com/samsonos/php_core/wiki/) at Core.started stage and your modules would be loaded to a web-application.
