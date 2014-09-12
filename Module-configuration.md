@@ -2,7 +2,7 @@
 
 SamsonPHP configuration system is based on regular php classes, the only limitation is that this class must extend ```\samson\core\Config``` class.
 
-##Configuration class structure
+##Naming conventions
 All configuration classes must end with reserved keyword ```Config```, files without it would not be treated and readed by configuration system.
 
 We follow COC([Convention over configuration](http://en.wikipedia.org/wiki/Convention_over_configuration)) principle, so class name(and file name also), should follow next structure:
@@ -16,4 +16,19 @@ We have next available development stages that covers 99% of use cases in web-ap
 * ```CONFIG_PROD``` - Production configuration, this version will be used on production server
 
 For example if we have SamsonPHP ActiveRecord module, the ALL configuration class must be:
-```ActiveRecordConfig ```
+```ActiveRecordConfig ```, if no other configuration for this module would be available, this one will
+be used in all web-application development stages.
+
+> For direct specifing for which web-application development stage is this module configuration you can also
+use special field ```__type```
+
+Usually it enought to have only two configurations for modules:
+* ```ActiveRecordConfig ``` - For local/testing environment
+* ```ActiveRecordProdConfig ``` - For production server
+
+##Direct configuration of configuration class
+For backward compatibility and some special cases we have provided special fields to configure your configuration class:
+* ```__module``` - Module idenfier, this module will be configured from this class
+
+##Loading external modules via configuration
+In some use-cases, when you use external web-application, but want to add additional functionallity to it, you do not have access to web-application init script, for example creating additional modules to [SamsonCMS](http://samsoncms.com), you can load your modules using their configuration. To do this you must specify additional special parameter ```__path```, and it will be used by [SamsonPHP core](https://github.com/samsonos/php_core/wiki/) at Core.started stage and your modules would be loaded to a web-application.
