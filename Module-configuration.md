@@ -48,6 +48,16 @@ Usually it enought to have only two configurations for modules:
 For direct specifing for which web-application development stage is this module configuration you can also
 use special field ```__type```
 
+```php
+class TestModuleConfig extends \samson\core\Config
+{
+   public $__type = CONFIG_PROD;
+   public $myConfigurableField = 'PRODVALUE';
+}
+```
+
+In example above we have declared TestModule configration for ```PRODUCTION``` web-application development stage with configurable field ```$myConfigurableField```
+
 ###Direct configuration of configuration class
 For backward compatibility and some special cases we have provided special fields to configure your configuration class:
 * ```__module``` - Module idenfier, this module will be configured from this class
