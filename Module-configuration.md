@@ -30,7 +30,20 @@ class TestModuleConfig extends \samson\core\Config
 In the example above we have declared TestModule with configurable parameter ```$myConfigurableField``` with default value ```test```, and declared ALL web-application stages configuration and have setted this field to ```NEWVALUE```
 
 ###Using module configuration in web-application
-As we said earlier we folow COC([Convention over configuration](http://en.wikipedia.org/wiki/Convention_over_configuration)) principle, so SamsonPHP core will automatically include all configuration files that are located in ```__SAMSON_CONFIG_PATH``` which is by default ```www/app/config/```(_In near future it will be changed for security reasons_)
+As we said earlier we folow COC([Convention over configuration](http://en.wikipedia.org/wiki/Convention_over_configuration)) principle, so SamsonPHP core will automatically include all configuration files that are located in ```__SAMSON_CONFIG_PATH``` which is by default ```www/app/config/```(_In near future it will be changed for security reasons_). 
+
+You can always change this path in your init script just by defining it before first composer autoloader is included:
+```php
+define('__SAMSON_CONFIG_PATH', '[your_path]');
+
+/** Set new project structure vendor path */
+define('__SAMSON_VENDOR_PATH', '../vendor/');
+
+/** Load SamsonPHP framework */
+require(__SAMSON_VENDOR_PATH.'/autoload.php');
+
+s()->start( 'main' );
+```
 
 ###Develompent stages
 We have next available development stages that covers 99% of use cases in web-applications:
