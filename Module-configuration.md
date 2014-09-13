@@ -45,6 +45,22 @@ require(__SAMSON_VENDOR_PATH.'/autoload.php');
 s()->start('main');
 ```
 
+Otherwise you can always include this configuration files by your own and they can be located anywhere(we do like this in SamsonCMS for example):
+```php
+/** Set new project structure vendor path */
+define('__SAMSON_VENDOR_PATH', '../vendor/');
+
+/** Load SamsonPHP framework */
+require(__SAMSON_VENDOR_PATH.'/autoload.php');
+
+require('[path_to_myConfig.php]');
+require('[path_to_another_myConfig.php]');
+
+s()->start('main');
+```
+
+> Custom configuration class includes must be located after composer autoloader is included, because they need ```\samson\core\Config``` class to work
+
 ###Develompent stages
 We have next available development stages that covers 99% of use cases in web-applications:
 * ```CONFIG_ALL``` - Generic configuration for all web-application development stages
