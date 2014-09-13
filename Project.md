@@ -12,3 +12,5 @@ Default project structure:
 * ```phpunit.xml``` - PHPUnit configuration file
 * ```composer.json``` - [Composer](https://getcomposer.org/) configuration file - all project dependencies
 
+If you want to quickly create SamsonPHP project with latest structure you can use [SamsonPHP/Application template](https://github.com/samsonos/htmlapp), it the point to start
+
