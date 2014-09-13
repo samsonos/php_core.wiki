@@ -2,4 +2,6 @@
 
 Welcome to SamsonPHP official documentation wiki.
 
-Click following links if you would like to [Start working with SamsonPHP](https://github.com/samsonos/php_core/wiki/1.-How-to-start%3F) or [to know how it works](https://github.com/samsonos/php_core/wiki/0-How-it-works%3F)
+Click following links if you would like to: 
+* [start working with SamsonPHP](https://github.com/samsonos/php_core/wiki/1.-How-to-start%3F)
+* [to know how it works](https://github.com/samsonos/php_core/wiki/0-How-it-works%3F)
