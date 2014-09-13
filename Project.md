@@ -1,8 +1,13 @@
 #SamsonPHP project structure
 
 Default project structure:
-```/contrib/``` - Folder where bash scripts is located
-```/tests/``` - Tests
-```/www/``` - Web-server public folder
-```/src/``` - Web-application code folder
-```/
+*```/contrib/``` - Folder where bash scripts is located
+*```/tests/``` - Tests
+*```/www/``` - Web-server public folder
+*```/src/``` - Web-application code folder
+*```/vendor/``` - Composer vendors folder
+*```phpunit.php``` - [PHPUnit](https://phpunit.de/) bootstrap file
+*```phpunit.xml``` - PHPUnit configuration file
+*```composer.json``` - [Composer](https://getcomposer.org/) configuration file - all project dependencies
+*```.travis.yml``` - [Travis-CI](https://travis-ci.org/) configuration for testing
+*```.gitignore``` - [.gitignore](https://help.github.com/articles/ignoring-files)
