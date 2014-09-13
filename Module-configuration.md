@@ -42,7 +42,7 @@ define('__SAMSON_VENDOR_PATH', '../vendor/');
 /** Load SamsonPHP framework */
 require(__SAMSON_VENDOR_PATH.'/autoload.php');
 
-s()->start( 'main' );
+s()->start('main');
 ```
 
 ###Develompent stages
