@@ -1,0 +1,1 @@
+SamsonPHP is modular and highly scalable PHP framework, it consists of several mostly independent sub-systems
