@@ -8,4 +8,4 @@ The main goal of SamsonPHP is it's simplicity, every newcomer must be able to us
 
 Click following links if you would like to: 
 * [[Start using SamsonPHP|1 How to start]]
-* [know how SamsonPHP works](https://github.com/samsonos/php_core/wiki/0-How-it-works%3F)
+* [[How SamsonPHP works?|0 How it works]]
